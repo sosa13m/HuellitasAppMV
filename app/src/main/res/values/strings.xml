@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HuellitasApp</string>
+
+    <string-array name="especies">
+        <item>Perro</item>
+        <item>Gato</item>
+        <item>Otro</item>
+    </string-array>
+
+    <string-array name="estados">
+        <item>Disponible</item>
+        <item>En proceso</item>
+        <item>Adoptado</item>
+    </string-array>
+</resources>

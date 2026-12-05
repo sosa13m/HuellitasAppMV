@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="coral">#FF7A59</color>
+    <color name="coral_dark">#E85D3F</color>
+    <color name="coral_light">#FFE3D9</color>
+    <color name="pink">#FF5E8A</color>
+    <color name="cream">#FFF8F1</color>
+    <color name="ink">#2B2140</color>
+    <color name="gray_text">#7A7286</color>
+    <color name="divider">#F2E9E1</color>
+    <color name="white">#FFFFFF</color>
+    <color name="red">#E5484D</color>
+
+    <color name="estado_disponible">#22A06B</color>
+    <color name="estado_proceso">#F2A100</color>
+    <color name="estado_adoptado">#7B61FF</color>
+    <color name="estado_default">#9E9E9E</color>
+
+    <color name="avatar_perro">#FFE7C2</color>
+    <color name="avatar_gato">#E3E0FF</color>
+    <color name="avatar_otro">#D7F5E6</color>
+</resources>

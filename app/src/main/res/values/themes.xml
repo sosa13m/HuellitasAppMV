@@ -6,6 +6,8 @@
         <item name="colorPrimaryContainer">@color/coral_light</item>
         <item name="colorOnPrimaryContainer">@color/ink</item>
         <item name="colorSecondary">@color/pink</item>
+        <item name="colorSecondaryContainer">@color/coral_light</item>
+        <item name="colorOnSecondaryContainer">@color/ink</item>
         <item name="android:colorBackground">@color/cream</item>
         <item name="colorSurface">@color/white</item>
         <item name="android:statusBarColor">@color/coral</item>

@@ -1,28 +1,121 @@
 package cl.santotomas.huellitasapp;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.ListenerRegistration;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 
-/**
- * Pantalla principal.
- * Sprint 1: solo comprueba que Firebase/Firestore quedó configurado.
- * Sprint 2: aquí irá el listado en tiempo real.
- */
+import java.util.ArrayList;
+import java.util.List;
+
+/** LEER: pantalla principal con todas las mascotas en tiempo real. */
 public class ListarActivity extends AppCompatActivity {
+
+    private FirebaseFirestore db;
+    private ListenerRegistration registro;   // listener en tiempo real
+
+    private final List<Mascota> todas = new ArrayList<>();      // lo que llega de Firestore
+    private final List<Mascota> mascotas = new ArrayList<>();   // lo que se muestra (filtrado)
+    private MascotaAdapter adapter;
+
+    private RecyclerView rv;
+    private TextView tvContador;
+    private View layoutVacio;
+    private ProgressBar progress;
+    private int filtroActual = R.id.chip_todos;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_listar);
 
-        // Si google-services.json y las dependencias están bien, esto no falla
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        db = FirebaseFirestore.getInstance();
 
-        TextView tvContador = findViewById(R.id.tv_contador);
-        tvContador.setText(db != null ? "Firestore conectado ✅" : "Sin conexión");
+        tvContador = findViewById(R.id.tv_contador);
+        layoutVacio = findViewById(R.id.layout_vacio);
+        progress = findViewById(R.id.progress);
+
+        rv = findViewById(R.id.rv_mascotas);
+        rv.setLayoutManager(new LinearLayoutManager(this));
+
+        // Al presionar un item (en el Sprint 4 abrirá VerActivity con el ID)
+        adapter = new MascotaAdapter(mascotas, mascota ->
+                Toast.makeText(this, mascota.getNombre(), Toast.LENGTH_SHORT).show());
+        rv.setAdapter(adapter);
+
+        // Filtros
+        ChipGroup chips = findViewById(R.id.chip_group_filtros);
+        chips.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (checkedIds.isEmpty()) return;
+            filtroActual = checkedIds.get(0);
+            aplicarFiltro();
+            rv.scheduleLayoutAnimation();
+        });
+
+        // Acceso para agregar (en el Sprint 3 abrirá AgregarActivity)
+        ExtendedFloatingActionButton fab = findViewById(R.id.fab_agregar);
+        fab.setOnClickListener(v ->
+                Toast.makeText(this, "Agregar: próximamente", Toast.LENGTH_SHORT).show());
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // addSnapshotListener: se ejecuta cada vez que cambia la colección en la nube
+        registro = db.collection(Mascota.COLECCION)
+                .orderBy("nombre")
+                .addSnapshotListener((value, error) -> {
+                    progress.setVisibility(View.GONE);
+
+                    if (error != null) {
+                        Toast.makeText(this, "Error al cargar: " + error.getMessage(),
+                                Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    if (value == null) return;
+
+                    todas.clear();
+                    for (QueryDocumentSnapshot doc : value) {
+                        Mascota m = doc.toObject(Mascota.class);
+                        m.setId(doc.getId());   // guardamos el ID del documento
+                        todas.add(m);
+                    }
+                    aplicarFiltro();
+                });
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (registro != null) {
+            registro.remove();   // evitamos fugas de memoria
+            registro = null;
+        }
+    }
+
+    private void aplicarFiltro() {
+        mascotas.clear();
+        for (Mascota m : todas) {
+            if (filtroActual == R.id.chip_perros && !"Perro".equals(m.getEspecie())) continue;
+            if (filtroActual == R.id.chip_gatos && !"Gato".equals(m.getEspecie())) continue;
+            if (filtroActual == R.id.chip_disponibles && !"Disponible".equals(m.getEstado())) continue;
+            mascotas.add(m);
+        }
+        adapter.notifyDataSetChanged();
+
+        int total = todas.size();
+        tvContador.setText(total == 1 ? "1 mascota registrada" : total + " mascotas registradas");
+        layoutVacio.setVisibility(mascotas.isEmpty() ? View.VISIBLE : View.GONE);
     }
 }

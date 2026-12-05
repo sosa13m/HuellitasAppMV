@@ -1,4 +1,4 @@
-# HuellitasAppMV 🐾
+# HuellitasAppMV 
 
 App Android (Java) con CRUD sobre la colección `mascotas` de Cloud Firestore.
 Programación Android – Evaluación Final Unidad III · Maximiliano Vargas.

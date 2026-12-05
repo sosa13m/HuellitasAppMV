@@ -1,5 +1,6 @@
 package cl.santotomas.huellitasapp;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ProgressBar;
@@ -63,10 +64,10 @@ public class ListarActivity extends AppCompatActivity {
             rv.scheduleLayoutAnimation();
         });
 
-        // Acceso para agregar (en el Sprint 3 abrirá AgregarActivity)
+        // Acceso para agregar nuevas mascotas
         ExtendedFloatingActionButton fab = findViewById(R.id.fab_agregar);
         fab.setOnClickListener(v ->
-                Toast.makeText(this, "Agregar: próximamente", Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(ListarActivity.this, AgregarActivity.class)));
     }
 
     @Override

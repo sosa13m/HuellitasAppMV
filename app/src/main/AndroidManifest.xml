@@ -26,5 +26,8 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity android:name=".VerActivity" />
+        <activity
+            android:name=".EditarActivity"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 </manifest>

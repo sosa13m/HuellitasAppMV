@@ -1,5 +1,6 @@
 package cl.santotomas.huellitasapp;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ProgressBar;
@@ -58,9 +59,13 @@ public class VerActivity extends AppCompatActivity {
             return;
         }
 
-        // Sprint 5: Editar abrirá EditarActivity · Sprint 6: Eliminar con AlertDialog
-        btnEditar.setOnClickListener(v ->
-                Toast.makeText(this, "Editar: próximamente", Toast.LENGTH_SHORT).show());
+        // ACTUALIZAR: se envía el ID a EditarActivity
+        btnEditar.setOnClickListener(v -> {
+            Intent intent = new Intent(this, EditarActivity.class);
+            intent.putExtra(EXTRA_ID, idMascota);
+            startActivity(intent);
+        });
+        // Sprint 6: Eliminar con AlertDialog
         btnEliminar.setOnClickListener(v ->
                 Toast.makeText(this, "Eliminar: próximamente", Toast.LENGTH_SHORT).show());
 

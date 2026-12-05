@@ -50,9 +50,12 @@ public class ListarActivity extends AppCompatActivity {
         rv = findViewById(R.id.rv_mascotas);
         rv.setLayoutManager(new LinearLayoutManager(this));
 
-        // Al presionar un item (en el Sprint 4 abrirá VerActivity con el ID)
-        adapter = new MascotaAdapter(mascotas, mascota ->
-                Toast.makeText(this, mascota.getNombre(), Toast.LENGTH_SHORT).show());
+        // DETALLE: al presionar un item se envía el ID del documento con putExtra
+        adapter = new MascotaAdapter(mascotas, mascota -> {
+            Intent intent = new Intent(ListarActivity.this, VerActivity.class);
+            intent.putExtra(VerActivity.EXTRA_ID, mascota.getId());
+            startActivity(intent);
+        });
         rv.setAdapter(adapter);
 
         // Filtros

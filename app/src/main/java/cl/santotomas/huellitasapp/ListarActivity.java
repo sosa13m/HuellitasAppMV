@@ -7,6 +7,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -58,6 +59,16 @@ public class ListarActivity extends AppCompatActivity {
         });
         rv.setAdapter(adapter);
 
+        // El botón Agregar se encoge al bajar y se expande al subir
+        ExtendedFloatingActionButton fab = findViewById(R.id.fab_agregar);
+        rv.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                if (dy > 6) fab.shrink();
+                else if (dy < -6) fab.extend();
+            }
+        });
+
         // Filtros
         ChipGroup chips = findViewById(R.id.chip_group_filtros);
         chips.setOnCheckedStateChangeListener((group, checkedIds) -> {
@@ -68,7 +79,6 @@ public class ListarActivity extends AppCompatActivity {
         });
 
         // Acceso para agregar nuevas mascotas
-        ExtendedFloatingActionButton fab = findViewById(R.id.fab_agregar);
         fab.setOnClickListener(v ->
                 startActivity(new Intent(ListarActivity.this, AgregarActivity.class)));
     }
@@ -118,8 +128,14 @@ public class ListarActivity extends AppCompatActivity {
         }
         adapter.notifyDataSetChanged();
 
-        int total = todas.size();
-        tvContador.setText(total == 1 ? "1 mascota registrada" : total + " mascotas registradas");
+        // Resumen en el encabezado: total · disponibles · adoptadas
+        int total = todas.size(), disponibles = 0, adoptadas = 0;
+        for (Mascota m : todas) {
+            if ("Disponible".equals(m.getEstado())) disponibles++;
+            else if ("Adoptado".equals(m.getEstado())) adoptadas++;
+        }
+        tvContador.setText((total == 1 ? "1 mascota" : total + " mascotas")
+                + "  ·  " + disponibles + " disponibles  ·  " + adoptadas + " adoptadas");
         layoutVacio.setVisibility(mascotas.isEmpty() ? View.VISIBLE : View.GONE);
     }
 }

@@ -12,6 +12,7 @@
         <item name="colorSurface">@color/white</item>
         <item name="android:statusBarColor">@color/coral</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowAnimationStyle">@style/Huellitas.Transicion</item>
     </style>
 
     <style name="Huellitas.Input" parent="Widget.Material3.TextInputLayout.OutlinedBox">
@@ -53,5 +54,13 @@
         <item name="android:textColor">@color/ink</item>
         <item name="android:textSize">15sp</item>
         <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Transición deslizante entre pantallas -->
+    <style name="Huellitas.Transicion" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/slide_in_right</item>
+        <item name="android:activityOpenExitAnimation">@anim/slide_out_left</item>
+        <item name="android:activityCloseEnterAnimation">@anim/slide_in_left</item>
+        <item name="android:activityCloseExitAnimation">@anim/slide_out_right</item>
     </style>
 </resources>
